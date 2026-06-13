@@ -1,0 +1,23 @@
+{
+  "name": "clipbord",
+  "version": "1.0.0",
+  "description": "Shared clipboard across all devices — Mac, iPhone, Windows & more",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "clipboard",
+    "shared",
+    "cross-platform",
+    "realtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "localtunnel": "^2.0.2",
+    "socket.io": "^4.7.5"
+  }
+}

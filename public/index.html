@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ClipBord — كليب بورد مشترك</title>
+  <meta name="description" content="شارك الكليب بورد بين كل أجهزتك — ماك، آيفون، ويندوز والمزيد. مجاني وسريع." />
+  <meta name="theme-color" content="#0a0a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- ═══ Particles Background ═══ -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ═══ Landing Screen ═══ -->
+  <div id="landing-screen" class="screen active">
+    <div class="landing-container">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <rect x="8" y="4" width="36" height="44" rx="6" stroke="url(#g1)" stroke-width="3" fill="none"/>
+            <rect x="16" y="0" width="36" height="44" rx="6" stroke="url(#g2)" stroke-width="3" fill="rgba(139,92,246,0.1)"/>
+            <line x1="24" y1="14" x2="44" y2="14" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="24" y1="22" x2="40" y2="22" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+            <line x1="24" y1="30" x2="36" y2="30" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+            <defs>
+              <linearGradient id="g1" x1="8" y1="4" x2="44" y2="48">
+                <stop stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="16" y1="0" x2="52" y2="44">
+                <stop stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="logo-text">Clip<span>Bord</span></h1>
+        <p class="tagline">كليب بورد مشترك بين كل أجهزتك</p>
+      </div>
+
+      <div class="devices-strip">
+        <span class="device-badge">💻 Mac</span>
+        <span class="device-badge">📱 iPhone</span>
+        <span class="device-badge">🖥️ Windows</span>
+        <span class="device-badge">🤖 Android</span>
+        <span class="device-badge">🐧 Linux</span>
+      </div>
+
+      <div class="action-cards">
+        <button id="btn-create" class="action-card create-card">
+          <div class="card-icon">✦</div>
+          <div class="card-content">
+            <h3>غرفة جديدة</h3>
+            <p>أنشئ كليب بورد مشترك جديد</p>
+          </div>
+          <div class="card-arrow">←</div>
+        </button>
+
+        <div class="divider-line">
+          <span>أو</span>
+        </div>
+
+        <div class="join-section">
+          <h3 class="join-title">انضم لغرفة موجودة</h3>
+          <div class="code-input-group">
+            <input 
+              type="text" 
+              id="input-room-code" 
+              class="code-input" 
+              placeholder="أدخل كود الغرفة"
+              maxlength="6"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="btn-join" class="btn-join" disabled>
+              انضم
+              <span class="btn-shine"></span>
+            </button>
+          </div>
+          <p id="join-error" class="error-msg"></p>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>أنشئ غرفة أو انضم بالكود</p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>انسخ أي نص من أي جهاز</p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p>يظهر فوراً على كل الأجهزة ⚡</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Clipboard Room Screen ═══ -->
+  <div id="room-screen" class="screen">
+    <header class="room-header">
+      <button id="btn-leave" class="btn-icon" title="رجوع">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      
+      <div class="room-info">
+        <div class="room-code-display">
+          <span class="room-label">كود الغرفة</span>
+          <button id="room-code-btn" class="room-code-value" title="انسخ الكود">
+            <span id="room-code-text">------</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="room-stats">
+        <div class="stat-badge" id="user-count-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span id="user-count">1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Clip Input Area -->
+    <div class="clip-input-area">
+      <div class="input-wrapper">
+        <textarea 
+          id="clip-textarea" 
+          class="clip-textarea" 
+          placeholder="اكتب نص أو اضغط Cmd+V للصق والإرسال تلقائياً..."
+          rows="3"
+        ></textarea>
+        <button id="btn-send-clip" class="btn-send" disabled title="إرسال">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-actions">
+        <button id="btn-paste-clipboard" class="btn-action-sm btn-watch" title="لصق وإرسال فوري">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          ⚡ لصق وإرسال
+        </button>
+        <button id="btn-clear-all" class="btn-action-sm btn-danger" title="مسح الكل">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+          مسح الكل
+        </button>
+      </div>
+    </div>
+
+    <!-- Clips List -->
+    <div class="clips-container">
+      <div id="clips-list" class="clips-list">
+        <!-- clips will be rendered here -->
+      </div>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p class="empty-title">الكليب بورد فاضي</p>
+        <p class="empty-subtitle">اضغط Cmd+V أو Ctrl+V في أي مكان بالصفحة<br/>وهيتبعت تلقائياً لكل الأجهزة ⚡</p>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
